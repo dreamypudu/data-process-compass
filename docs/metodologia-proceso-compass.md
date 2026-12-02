@@ -45,6 +45,8 @@ La segunda capa de Joaquín no fue simplemente otro clustering de personas segú
 | `data/mlq_labels.csv`, `data/compass_moda.csv` | 1.636 cada una | Etiquetas de alternativas elegidas; comprobar diferencia entre mediana y moda |
 | `data/etiquetas_expertas_moda.csv`, `data/universo_alternativas.csv` | 84 cada una | Catálogo y etiquetas; auditar disponibilidad real de alternativas |
 
+**Exclusión del nodo 24.** El equipo acordó eliminar del análisis el nodo 24 (`MLQ5X_D4S19_N24_GUZMAN_BOX1_BROKEN_PROMISE`), porque solo lo vieron 20 de las 60 personas y no alcanza para estimar de forma estable sus estadísticas por nodo. Tras la exclusión quedan 27 nodos, 1.616 decisiones (se retiran 20), 18.918 eventos (se retiran 235) y 4.361 filas en `option_process_stats` (se retiran 55). Las cifras de la tabla anterior corresponden a los archivos fuente, que permanecen intactos; el filtro se aplica al construir `episodios_auditados` y se reporta junto con las demás exclusiones. Esta exclusión ya se aplica en `puntajes_compass`.
+
 El diccionario también describe acciones esperadas, acciones canónicas, comparaciones y eventos de mecánicas, pero esos archivos no están en el conjunto actual. Su análisis será una extensión condicionada a disponer de los datos; no se supondrá que ya existen.
 
 Los CSV no permiten reconstruir una trayectoria espacial continua del cursor solo por registrar hover. No se calcularán velocidad, aceleración, distancia o curvatura si no existen coordenadas y marcas temporales adecuadas.
@@ -87,7 +89,7 @@ La política de repetición debe ser explícita. El estudio de Joaquín conserv�
 5. Revisar orden de decisión, secuencia narrativa y visitas repetidas.
 6. Comparar los agregados repetidos dentro de cada episodio: si difieren, no conservar arbitrariamente la primera fila.
 7. Separar nodos no recorridos, episodios sin telemetría y decisiones omitidas. No codificarlos como tiempo cero o patrón mínimo.
-8. Reportar decisiones excluidas y participantes afectados, con motivo.
+8. Reportar decisiones excluidas y participantes afectados, con motivo. La exclusión acordada del nodo 24 (20 decisiones, 20 participantes, 235 eventos) se registra con el motivo «cobertura insuficiente: 20 de 60 personas».
 
 Producto: `episodios_auditados`, con una fila por episodio, decisión final, cobertura y banderas de calidad.
 
@@ -142,7 +144,7 @@ Auditar esa diferencia con el esquema y el código de la simulación. Crear una 
 ### 7.2. Jerarquía de decisiones
 
 1. Preferir fases narrativas o bloques confirmados por el equipo, compartidos y suficientemente observados.
-2. Elegir un núcleo de nodos comparables y documentar las ramas opcionales.
+2. Elegir un núcleo de nodos comparables y documentar las ramas opcionales. El nodo 24 queda fuera por acuerdo del equipo (sección 3); los 27 nodos restantes son el punto de partida.
 3. Evaluar inicio, medio y final del recorrido observado como sensibilidad descriptiva. Esta división cambia la composición entre personas y no equivale a fases comunes.
 4. Si no existe comparabilidad suficiente, analizar trayectorias continuas por episodio y posponer el LTA.
 
@@ -165,6 +167,8 @@ No llamar cambios de respuesta a los cambios del cursor: el piloto puede no perm
 Para la capa conductual principal, excluir MLQ, puntajes expertos, consecuencias, alternativa final y variables definidas mediante la opción elegida. Conservar esas variables para contrastes posteriores. Esto reduce la circularidad entre patrón y elección.
 
 Transformar tiempos con `log1p` cuando corresponda. Estimar escalas y, si se utiliza, el ajuste por nodo **solo en entrenamiento**. Comparar resultados sin ajuste y con ajuste por nodo: el segundo puede retirar tanto diferencias de contenido como señal relevante.
+
+El nodo 24 no participa del ajuste ni del agrupamiento (sección 3). Con cinco particiones por persona habría quedado con unas 16 observaciones de entrenamiento, insuficientes para estimar su media y su desviación. Los 27 nodos restantes tienen entre 58 y 60 personas, por lo que no requieren un tratamiento especial.
 
 ### 8.2. Secuencias para el autoencoder
 
@@ -350,6 +354,7 @@ No subir modelos binarios grandes, datos identificables o salidas transitorias s
 ## 17. Criterios para considerar completo el análisis
 
 - Las claves y cardinalidades están verificadas, y no se duplican eventos por expandir listas repetidas.
+- La exclusión del nodo 24 está aplicada de forma consistente en todas las tablas derivadas y documentada con sus conteos.
 - Las discrepancias de selección y tiempo tienen una política documentada.
 - Las fases representan ocasiones interpretables y las ausencias tienen denominadores explícitos.
 - Todas las transformaciones aprendidas usan únicamente entrenamiento en cada evaluación.

@@ -30,8 +30,8 @@ Un dashboard con el informe conductual de cada usuario. Integra las decisiones e
 Piloto COMPASS (versión CESFAM) aplicado del 3 al 19 de junio de 2026 a estudiantes de pregrado y egresados recientes de carreras de la salud.
 
 - 60 sesiones, una por participante.
-- 1.636 decisiones en 28 nodos.
-- 19.153 eventos del cursor (`hover_enter` / `hover_leave`).
+- 1.636 decisiones en 28 nodos en los datos fuente; 1.616 decisiones en 27 nodos tras excluir el nodo 24.
+- 19.153 eventos del cursor (`hover_enter` / `hover_leave`) en los datos fuente; 18.918 tras la exclusión.
 
 Fuente: respaldo PostgreSQL de COMPASS, exportado a CSV depurado. Las reglas de limpieza están en [data/README.md](data/README.md) y el diccionario de variables en [data/estructura-datos-compass.md](data/estructura-datos-compass.md).
 
@@ -49,13 +49,14 @@ El repositorio incluye además tablas con etiquetas MLQ-5X y puntajes por usuari
 ### Consideraciones de calidad
 
 - **Dependencia.** Todos los eventos provienen de las mismas 60 personas, así que no son independientes. La validación debe separar por usuario.
-- **Exposición desigual.** No todos recorrieron los 28 nodos; por ejemplo, el nodo 24 solo lo vieron 20 sesiones. Que un nodo no aparezca no significa un valor cero.
+- **Exposición desigual.** No todos recorrieron todos los nodos: el nodo 24 solo lo vieron 20 sesiones, y los nodos 20, 27 y 28 los vieron 58 o 59. Que un nodo no aparezca no significa un valor cero.
+- **Nodo 24 excluido.** El equipo acordó eliminarlo del análisis por su baja cobertura (20 de 60 personas): con validación por persona sus estadísticas por nodo serían inestables. Se retiran 20 decisiones y 235 eventos, y los archivos fuente no se modifican. Los notebooks 01 a 04 se ejecutaron antes de este acuerdo y todavía incluyen ese nodo; deben volver a ejecutarse con el filtro aplicado (ver [docs/metodologia-proceso-compass.md](docs/metodologia-proceso-compass.md), sección 3).
 - **Atípicos.** Las duraciones por nodo van de 0,42 s a 211,38 s. Se conservan y se reportan junto con la mediana y el promedio.
 - **Muestra.** El respaldo trae 5 sesiones adicionales que se excluyen; se trabaja con los IDs de las 60 depuradas.
 
 ## Metodología
 
-El ETL se hace en R. Primero se extraen y validan las tablas. Luego se resumen los eventos antes de unirlos, para no duplicar decisiones ni tiempos. Por último se unen proceso y decisiones por `session_id + node_id`, agregando `option_id` cuando el análisis es por alternativa.
+El ETL se hace en Python. Primero se extraen y validan las tablas. Luego se resumen los eventos antes de unirlos, para no duplicar decisiones ni tiempos. Por último se unen proceso y decisiones por `session_id + node_id`, agregando `option_id` cuando el análisis es por alternativa.
 
 El resultado son dos tablas de análisis, una para cada línea de trabajo:
 
