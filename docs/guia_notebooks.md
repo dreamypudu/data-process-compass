@@ -2,7 +2,7 @@
 
 Esta guía explica, sin lenguaje técnico, qué hace cada notebook del proyecto, cómo funciona el modelo que usa y qué resultado dio. No hace falta saber programar ni estadística.
 
-Los notebooks están en la carpeta `notebooks/`. Se guardan sin resultados: para ver las tablas y los gráficos hay que ejecutarlos (ver el final de esta guía).
+Los notebooks están en la carpeta `notebooks/` y se guardan con sus resultados (tablas y gráficos). Para volver a calcularlos hay que ejecutarlos (ver el final de esta guía).
 
 ## 1. El proyecto en un minuto
 
@@ -22,6 +22,7 @@ Cada notebook responde una pregunta:
 | **01** | ¿Lo que la persona hace en el juego se parece a lo que dice de sí misma en el cuestionario? |
 | **02** | ¿Hay "tipos" de personas según cómo mueven el mouse? |
 | **03** | ¿Mirando el mouse unos segundos se puede adivinar qué alternativa va a elegir? |
+| **04** | ¿Una persona se comporta igual en todas las situaciones o cambia mucho de una a otra? (versión mejorada del 02) |
 
 ## 2. Palabras que se repiten
 
@@ -119,7 +120,7 @@ Aquí **no hay nada que adivinar**. El modelo recibe los datos y propone una agr
 - **Sí hay relación con las decisiones del juego.** Las 9 personas eligieron alternativas menos transformacionales y más cercanas a un liderazgo pasivo. La diferencia se mantiene al comparar solo a personas del mismo día, aunque el grupo pequeño no aparece en los últimos tres días de aplicación (conviene preguntar a quien aplicó el piloto si hubo algún cambio).
 
 ### Cómo leerlo
-Para el dashboard conviene mostrar **un índice y un percentil** ("explora más que el 80 % de los participantes"), y no etiquetas de tipo. Los resultados quedan en `notebooks/output/perfiles_cursor.csv`.
+Para el dashboard conviene mostrar **un índice y un percentil** ("explora más que el 80 % de los participantes"), y no etiquetas de tipo. Los resultados quedan en `notebooks/output/perfiles_cursor.csv`. Este análisis se rehízo después, siguiendo una recomendación del profesor, en el notebook 04 (sección 8).
 
 ---
 
@@ -162,13 +163,47 @@ La respuesta a la pregunta de la propuesta es: **la exploración temprana del cu
 
 ---
 
-## 8. Qué muestran los tres notebooks juntos
+## 8. Notebook 04: el clustering en dos etapas
+
+**Archivo:** `notebooks/04_clustering_dos_etapas.ipynb`
+
+### Por qué existe
+El notebook 02 agrupó a las personas por su **promedio** de comportamiento. El profesor recomendó hacerlo en dos pasos: primero clasificar cada respuesta y después mirar cómo cambia cada persona a lo largo de la simulación. Así se distingue a quien siempre se comporta igual de quien "anda por todos lados". Este notebook reemplaza al 02 como forma de agrupar; el 02 se conserva como primera aproximación.
+
+### Qué se hizo, paso a paso
+**Etapa 1: clasificar cada decisión.**
+1. Cada decisión (una persona en una situación) es una "fotografía": cuánto tardó, cuántas veces cambió de alternativa, cuántas alternativas exploró y cuánto del tiempo miró la que eligió.
+2. **Se corrige por situación.** Cada medida se compara con lo que hicieron las demás personas *en esa misma situación*, porque algunas preguntas son más largas o difíciles que otras (la duración típica va de 10 a 29 segundos según el nodo).
+3. Se agrupan las 1.636 decisiones con **KMeans**: el algoritmo busca "centros" y asigna cada decisión al más cercano. Se eligió porque así también puede clasificar decisiones nuevas.
+4. Se comprueba que el modelo funciona con personas que no vio: se entrena con el 70 % y se clasifica el 30 % restante.
+
+**Etapa 2: la trayectoria de cada persona.**
+5. Cada persona queda con una **secuencia**, por ejemplo "directa, exploratoria, exploratoria, directa...", en el orden en que respondió.
+6. Se mide su **volatilidad**: cuántas veces cambia de tipo, cuánto varía y si cambió en el último tramo.
+7. **Comparación con barajar las cartas.** Una persona puede parecer consistente solo porque casi todas sus decisiones son del mismo tipo. Para saber si hay consistencia real en el tiempo, su secuencia se compara con la misma secuencia en orden aleatorio (1.000 veces).
+8. Se vuelve a agrupar a las personas, ahora según su volatilidad, con las mismas comprobaciones del notebook 02 (¿es mejor que datos sin grupos?, ¿se repite con personas nuevas?).
+
+### Qué se encontró
+- **Etapa 1: dos tipos de decisión, claros y estables.**
+  - **Directa** (23 %): unos 12 segundos, 1 cambio de alternativa.
+  - **Exploratoria** (77 %): unos 20 segundos, 5 cambios.
+  - Clasificar decisiones de personas nuevas coincide en el 98,6 % de los casos. Se probó con tres tipos, pero esa versión no resiste la prueba con personas nuevas.
+- **Etapa 2: hay algo de consistencia en el tiempo, pero pequeña.** Las personas son algo más consistentes que el azar (p = 0,017) y cambian más en el último tramo de lo que daría el azar (p = 0,004); las 4 personas con un cambio notable se volvieron **más directas hacia el final**. Quién es la persona explica solo el 15 % de la variación entre decisiones.
+- **La volatilidad no forma grupos de personas.** Es un continuo: unas son algo más consistentes y otras algo menos, pero no hay "tipos" claros.
+- **No se relaciona con el cuestionario ni con las decisiones del juego.** Sí se relaciona con el día en que se jugó: quienes jugaron más tarde exploran más y cambian menos.
+
+### Cómo leerlo
+Para el dashboard conviene usar **indicadores continuos por persona** (proporción de decisiones exploratorias, consistencia respecto del azar, cambio en el último tramo) y no etiquetas de tipo. La señal de cambio en el último tramo es leve y está mezclada con el contenido de los nodos finales; sirve como pista sobre si la simulación debería ser más larga o más corta, no como conclusión. Los resultados quedan en `notebooks/output/perfiles_dos_etapas.csv` y `notebooks/output/clases_decisiones.csv`.
+
+---
+
+## 9. Qué muestran los notebooks juntos
 
 - Lo que la gente **dice** (cuestionario) y lo que **hace** (decisiones en el juego) se parecen poco.
 - **Cómo** deciden (movimiento del mouse) aporta algo distinto de **qué** deciden: un indicio con la consideración individualizada (notebook 01) y una relación con la cola de personas que exploran poco (notebook 02).
 - Ese "cómo" es más un **continuo** (de explorar menos a más) que una división en tipos, y no alcanza para anticipar la elección (notebook 03).
 
-## 9. Límites
+## 10. Límites
 
 - **Solo 60 personas.** Los efectos pequeños son muy difíciles de confirmar.
 - **Todo es exploratorio.** Se probaron muchas combinaciones; algunas decisiones (como la ventana de 12 s) se tomaron después de ver los resultados.
@@ -176,7 +211,7 @@ La respuesta a la pregunta de la propuesta es: **la exploración temprana del cu
 - **Posible efecto de fecha.** El grupo de poca exploración se concentra en los primeros días del piloto.
 - **Asociación no es causalidad.** Que el mouse se detenga sobre una alternativa no la causa.
 
-## 10. Cómo ejecutarlos
+## 11. Cómo ejecutarlos
 
 Se necesita Python 3.10 o superior con `pandas`, `numpy`, `scipy`, `scikit-learn`, `statsmodels`, `matplotlib` y `seaborn`. Abrir cada notebook desde la carpeta `notebooks/` y ejecutar todas las celdas.
 
@@ -185,3 +220,4 @@ Se necesita Python 3.10 o superior con `pandas`, `numpy`, `scipy`, `scikit-learn
 | 01 | 6 minutos | (ninguno) |
 | 02 | 1,5 minutos | `notebooks/output/perfiles_cursor.csv` |
 | 03 | 15 minutos | `notebooks/output/resultados_prediccion_alternativas.csv` |
+| 04 | 10 minutos | `notebooks/output/perfiles_dos_etapas.csv` y `notebooks/output/clases_decisiones.csv` |
