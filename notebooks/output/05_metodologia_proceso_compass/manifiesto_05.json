@@ -1,0 +1,81 @@
+{
+ "fecha": "2026-12-02",
+ "python": "3.14.4",
+ "semilla": 42,
+ "paquetes": {
+  "numpy": "2.4.4",
+  "pandas": "3.0.2",
+  "scikit-learn": "1.8.0",
+  "scipy": "1.17.1"
+ },
+ "configuracion": {
+  "excluir_nodos": [
+   24
+  ],
+  "imm_ms": 100,
+  "robusta_ms": 200,
+  "folds": 5,
+  "k_candidatos": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covarianzas": [
+   "diag",
+   "tied",
+   "full"
+  ],
+  "umbrales": {
+   "min_participantes": 10,
+   "ari_min": 0.9,
+   "p_nulo": 95,
+   "ae_mejora": 0.1,
+   "lta_min_fases": 3,
+   "lta_min_personas": 40,
+   "lta_min_ep": 2
+  }
+ },
+ "archivos": {
+  "compass_moda.csv": {
+   "sha256": "514d5ae0f0c0de7a",
+   "bytes": 266101
+  },
+  "etiquetas_expertas_moda.csv": {
+   "sha256": "7f085fc0862c6b39",
+   "bytes": 2233
+  },
+  "explicit_decisions.csv": {
+   "sha256": "5c1f48be8798e5ae",
+   "bytes": 1303530
+  },
+  "mlq_labels.csv": {
+   "sha256": "e4d7a8b16f280d52",
+   "bytes": 251501
+  },
+  "option_process_stats.csv": {
+   "sha256": "26fc5260686c2806",
+   "bytes": 581981
+  },
+  "process_logs.csv": {
+   "sha256": "4b0b71fe13b0a58d",
+   "bytes": 33456603
+  },
+  "puntajes_compass.csv": {
+   "sha256": "09ba65ac17ec083d",
+   "bytes": 4209
+  },
+  "puntajes_ext.csv": {
+   "sha256": "a1034a4aedd45b25",
+   "bytes": 3945
+  },
+  "sessions.csv": {
+   "sha256": "50922387d1f2a006",
+   "bytes": 10922
+  },
+  "universo_alternativas.csv": {
+   "sha256": "965ec957e851df55",
+   "bytes": 15562
+  }
+ }
+}
