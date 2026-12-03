@@ -1,8 +1,10 @@
-# Guía simple de los notebooks
+# Guía histórica de análisis exploratorios
+
+> Esta guía documenta notebooks de una etapa anterior, conservados en el historial de Git. El [README del proyecto](../README.md) describe los dos notebooks vigentes y cómo ejecutarlos.
 
 Esta guía explica, sin lenguaje técnico, qué hace cada notebook del proyecto, cómo funciona el modelo que usa y qué resultado dio. No hace falta saber programar ni estadística.
 
-Los notebooks están en la carpeta `notebooks/` y se guardan con sus resultados (tablas y gráficos). Para volver a calcularlos hay que ejecutarlos (ver el final de esta guía).
+Los notebooks de esta etapa guardaban sus resultados como tablas y gráficos. Sus nombres históricos se conservan aquí para facilitar la consulta del historial.
 
 ## 1. El proyecto en un minuto
 

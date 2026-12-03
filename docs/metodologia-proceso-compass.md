@@ -1,5 +1,7 @@
 # Metodología para analizar los datos de proceso de COMPASS
 
+> Propuesta histórica de una etapa previa. El [README del proyecto](../README.md) resume la implementación vigente, que analiza 28 nodos en el orden real de visita.
+
 **Fecha:** 1 de diciembre de 2026.  
 **Estado:** propuesta metodológica; no describe una nueva ejecución ni resultados obtenidos.  
 **Referencia:** adaptación del enfoque de dos capas de Joaquín Andrés Aravena Uribe, *Caracterización y dinámica de las estrategias de resolución en evaluaciones de programación mediante aprendizaje profundo secuencial y modelos de transición latente* (2026).
@@ -388,7 +390,7 @@ No subir modelos binarios grandes, datos identificables o salidas transitorias s
 
 - Aravena Uribe, Joaquín Andrés (2026). *Caracterización y dinámica de las estrategias de resolución en evaluaciones de programación mediante aprendizaje profundo secuencial y modelos de transición latente*. Memoria de título, Universidad de Concepción. Archivo proporcionado: `Joaquín Aravena versión final MT.pdf`, en `COMPASS/Papers Lectura/`. Diseño: pp. 23–28; procesamiento y dos capas: pp. 29–30; representación y GMM: pp. 35–38; LTA y transiciones: pp. 41–50; limitaciones: pp. 55–56.
 - [README del proyecto](../README.md), [reglas de limpieza](../data/README.md) y [diccionario de datos](../data/estructura-datos-compass.md).
-- [Notebook 01](../notebooks/01_telemetria_vs_mlq.ipynb), [notebook 02](../notebooks/02_clustering_perfiles.ipynb) y [notebook 03](../notebooks/03_prediccion_alternativas.ipynb), como análisis exploratorios previos sobre la misma muestra.
+- Los análisis previos de telemetría y MLQ, perfiles del cursor y predicción de alternativas se conservan en el historial de Git.
 - Feedback transcrito del profesor revisado en esta conversación: justifica estudiar episodios y trayectorias; no reemplaza una especificación estadística ni constituye una instrucción de fijar cuatro o cinco grupos.
 
 La tesis fundamenta la arquitectura general, pero no proporciona en su texto todos los detalles de codificación de entrada, entrenamiento, selección y validación necesarios para una réplica exacta. Esta propuesta explicita decisiones que deben resolverse para COMPASS y añade controles de validación; no atribuye esos controles a una implementación de Joaquín que no se ha inspeccionado.
