@@ -13,17 +13,13 @@ Este repositorio se enfoca en los **datos de proceso**: lo que ocurre *antes* de
 
 ### Pregunta de investigación
 
-> ¿Qué perfiles de interacción del cursor aparecen y cuánto permite la exploración temprana anticipar la alternativa elegida?
+> ¿Qué perfiles de interacción del cursor aparecen y como permiten entender la búsqueda de información?
 
 ### Usuarios beneficiados
 
 - Tomadores de decisión en recursos humanos.
 - Profesionales que buscan certificar sus habilidades.
 - El equipo investigador de COMPASS, como insumo para mejorar la simulación.
-
-### MVP
-
-Un dashboard con el informe conductual de cada usuario. Integra las decisiones explícitas, los datos de proceso y el contexto cualitativo para mostrar cómo decide cada persona.
 
 ## Datos
 
